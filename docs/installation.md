@@ -20,12 +20,19 @@ Require the package using Composer:
 composer require alizharb/flare
 ```
 
-## Step 2: Add the Component
+## Step 2: Publish Assets
 
-Add the `<x-flare::toast />` component to your main layout file. This is usually located at `resources/views/components/layouts/app.blade.php`.
+Publish the Flare assets so the required CSS and JavaScript are available to your application:
 
-> [!TIP]
-> Place the component near the end of the `<body>` tag to ensure it renders on top of other content.
+```bash
+php artisan vendor:publish --tag=flare-assets
+```
+
+## Step 3: Add to Layout
+
+Add the Flare styles, component, and scripts to your main layout file. This is usually located at `resources/views/components/layouts/app.blade.php`.
+
+Keep Livewire's styles/scripts in place as well.
 
 ```html
 <!DOCTYPE html>
@@ -33,57 +40,59 @@ Add the `<x-flare::toast />` component to your main layout file. This is usually
     <head>
         <!-- ... -->
         @livewireStyles
+        @flareStyles
     </head>
     <body class="font-sans antialiased">
         {{ $slot }}
 
-        <!-- Add Flare Component Here -->
-        <x-flare::toast />
+        <x-flare::toasts />
 
         @livewireScripts
+        @flareScripts
     </body>
 </html>
 ```
 
-## Step 3: Build Assets (Optional)
+> [!TIP]
+> If you update the package and assets do not refresh, republish them with `php artisan vendor:publish --tag=flare-assets --force`.
 
-If you are using the default styling, **you're good to go!** Flare injects its styles automatically.
+## Troubleshooting
 
-However, if you want to customize the styles or use the Tailwind classes directly in your build process, you can publish the views and assets.
+If toasts do not appear:
+
+- Make sure the Flare assets are published: `php artisan vendor:publish --tag=flare-assets`
+- Make sure your layout includes `@flareStyles` in the `<head>` and `@flareScripts` before `</body>`
+- Make sure `<x-flare::toasts />` is present in your layout
+- Make sure Livewire is installed and its `@livewireStyles` / `@livewireScripts` directives are present
+- Clear compiled views after changes: `php artisan view:clear`
+- If you customized published assets, rebuild them with `npm run build`
+
+## Customizing Styles (Optional)
+
+If you need to customize the default look and feel (and are not using a pre-built theme), you can publish the views and CSS assets.
+
+### 1. Publish Views & CSS
 
 ```bash
 php artisan vendor:publish --tag=flare-views
 ```
 
-## Upgrading
+### 2. Import CSS
 
-When upgrading to a new version of Flare, make sure to republish the assets if you have previously published them:
+Import the Flare CSS in your application's main stylesheet (e.g., `resources/css/app.css`):
 
-```bash
-php artisan vendor:publish --tag=flare-assets --force
+```css
+@import "tailwindcss";
+
+/* ... other imports ... */
+
+@import "./vendor/flare/flare.css";
 ```
 
-## Troubleshooting
+### 3. Rebuild Assets
 
-<div class="space-y-4">
-<details class="collapsible">
-<summary>
-<span>Notifications not appearing?</span>
-<svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-</summary>
-<div class="collapsible-content">
-Ensure that <strong>Alpine.js</strong> is properly loaded in your layout. Livewire 3 includes Alpine by default, but if you've disabled it or are manually including it, make sure it's initialized.
-</div>
-</details>
-<details class="collapsible">
-<summary>
-<span>Styles looking wrong?</span>
-<svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-</summary>
-<div class="collapsible-content">
-Check if you are including the vendor directory in your CSS file using the <code>@source</code> directive:
-<pre class="mt-2 bg-gray-900 text-gray-100 p-3 rounded-lg overflow-x-auto"><code>@source "../vendor/alizharb/flare/resources/views/**/*.blade.php";</code></pre>
+Run your build process to compile the new styles:
 
-</div>
-</details>
-</div>
+```bash
+npm run build
+```

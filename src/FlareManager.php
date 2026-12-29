@@ -285,13 +285,13 @@ final class FlareManager
         $text = $config['text'];
         assert(is_string($text));
 
-        $heading = $config['heading'] ?? null;
+        $heading = $config['heading'];
         assert(is_string($heading) || $heading === null);
 
         $duration = $config['duration'] ?? 5000;
         assert(is_int($duration));
 
-        $variant = $config['variant'] ?? null;
+        $variant = $config['variant'];
         assert(is_string($variant) || $variant === null);
 
         $position = $config['position'] ?? null;

@@ -38,19 +38,18 @@ If you published assets previously, update them:
 php artisan vendor:publish --tag=flare-assets --force
 ```
 
-### 4. Component Syntax (No Changes Required)
+### 4. Component Syntax
 
-The component syntax remains:
+Use the Flare component in your layout:
 
 ```blade
-{{-- Livewire Component --}}
-<livewire:flare-toasts />
+<x-flare::toasts />
+```
 
-{{-- Blade Components --}}
-<flare::toast />
-<flare::toast.group>
-    <flare::toast />
-</flare::toast.group>
+If you prefer the Livewire tag syntax, this is equivalent:
+
+```blade
+<livewire:flare-toasts />
 ```
 
 ## New Features You Can Use
