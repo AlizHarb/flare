@@ -4,7 +4,7 @@ Ready to show your first notification? Let's go!
 
 ## Basic Usage
 
-The easiest way to use Flare is through the `Flare` facade. You can call it from any Livewire component or Controller.
+The easiest way to use Flare is through the `Flare` facade. Call it from a Livewire component to show a toast in the browser.
 
 ```php
 use AlizHarb\Flare\Facades\Flare;

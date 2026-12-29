@@ -31,21 +31,16 @@ final class Toasts extends Component
     public int $maxVisible = 999;
 
     /**
-     * Create a new toast component instance.
-     *
-     * @param  string|null  $position  The position for displaying toasts
+     * Initialize the toast component.
      */
-    public function __construct(
-        ?string $position = null
-    ) {
-        $pos = $position ?? config('flare.position', 'bottom end');
-        assert(is_string($pos));
-        $this->position = $pos;
-        $this->expanded = (bool) config('flare.stack_expanded', false);
+    public function mount(?string $position = null, ?bool $expanded = null, ?int $maxVisible = null): void
+    {
+        $positionConfig = config('flare.position', 'bottom end');
+        $maxVisibleConfig = config('flare.max_visible', 3);
 
-        $maxVisible = config('flare.max_visible', 3);
-        assert(is_int($maxVisible));
-        $this->maxVisible = $maxVisible;
+        $this->position = $position ?? (is_string($positionConfig) ? $positionConfig : 'bottom end');
+        $this->expanded = $expanded ?? (bool) config('flare.stack_expanded', false);
+        $this->maxVisible = $maxVisible ?? (is_int($maxVisibleConfig) ? $maxVisibleConfig : 3);
     }
 
     /**

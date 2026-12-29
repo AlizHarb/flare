@@ -140,16 +140,22 @@ php artisan vendor:publish --tag=flare-assets
 
 ### Step 3: Add to Layout
 
+Add the Flare styles, component, and scripts to your layout. Keep Livewire's styles/scripts in place as well.
+
 ```blade
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    @flareStyles {{-- Required --}}
+    @livewireStyles
+    @flareStyles
 </head>
 <body>
-    <flare::toasts /> {{-- Required --}}
+    {{ $slot }}
 
-    @flareScripts {{-- Required --}}
+    <x-flare::toasts />
+
+    @livewireScripts
+    @flareScripts
 </body>
 </html>
 ```
